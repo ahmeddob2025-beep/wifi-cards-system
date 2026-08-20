@@ -882,7 +882,7 @@ function addDailyPoint() {
   div.innerHTML = 
     '<div class="point-card-header">' +
       '<div class="point-card-title">🏪 نقطة البيع</div>' +
-      '<button class="btn danger small" onclick="removeDailyPoint(''+cardId+'')">🗑️ حذف</button>' +
+      '<button class="btn danger small" onclick="removeDailyPoint(\'' + cardId + '\')">🗑️ حذف</button>' +
     '</div>' +
     '<div class="form-group"><label for="dpc-'+idx+'-point">اختر النقطة</label><select id="dpc-'+idx+'-point">'+opts+'</select></div>' +
     '<div class="form-row">' +
@@ -1111,7 +1111,7 @@ async function loadDailyReport(r) {
       let val = 0; CATS.forEach(c => val += (pd['s'+c]||0) * prices[c].sell);
       const freeVal = (pd.free100||0)*prices[100].sell + (pd.free250||0)*prices[250].sell;
       div.innerHTML = 
-        '<div class="point-card-header"><div class="point-card-title">🏪 نقطة البيع</div><button class="btn danger small" onclick="removeDailyPoint(''+cardId+'')">🗑️ حذف</button></div>' +
+        '<div class="point-card-header"><div class="point-card-title">🏪 نقطة البيع</div><button class="btn danger small" onclick="removeDailyPoint(\'' + cardId + '\')">🗑️ حذف</button></div>' +
         '<div class="form-group"><label for="dpc-'+idx+'-point">اختر النقطة</label><select id="dpc-'+idx+'-point">'+opts+'</select></div>' +
         '<div class="form-row">' +
           '<div class="form-group"><label for="dpc-'+idx+'-100">100 ريال</label><input type="number" id="dpc-'+idx+'-100" value="'+(pd['s100']||0)+'" min="0" onchange="calcDailyPoint('+idx+')"></div>' +
